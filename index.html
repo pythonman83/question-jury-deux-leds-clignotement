@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Questions fréquentes du jury REMN 2025 pour le projet Arduino de clignotement alterné de deux LEDs. Préparez votre présentation avec des réponses détaillées et des conseils pratiques.">
+    <meta name="keywords" content="REMN 2025, Arduino, LED, clignotement alterné, questions jury, préparation soutenance, médiation numérique, projet Arduino, programmation Arduino">
+    <meta name="author" content="Jean-Claude Lugo, formateur et médiateur numérique chez MODE 83">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="French">
+    <meta name="revisit-after" content="7 days">
+    <meta name="theme-color" content="#00979D">
+
+    <link rel="icon" href="images/favicon.png" type="image/x-icon">
+
+    <title>Questions jury REMN 2025 - Projet Arduino clignotement 2 LEDs</title>
+    
+    <!-- Bootstrap 5.3.0 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #00979D;
+            --secondary-color: #FF6B6B;
+            --accent-color: #4ECDC4;
+            --dark-bg: #1a1a2e;
+            --light-bg: #f8f9fa;
+            --text-dark: #2d3436;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --gradient-1: linear-gradient(135deg, #00979D 0%, #0D7377 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom, #ffffff, #f0f4f8);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+        
+        /* Header */
+        .header {
+            background: var(--gradient-1);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* Chronomètre */
+        .timer-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem auto 0;
+            max-width: 500px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+        
+        .timer-label {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .timer-display {
+            font-family: 'Roboto Slab', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            letter-spacing: 3px;
+        }
+        
+        .timer-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .timer-btn {
+            background: rgba(255, 255, 255, 0.25);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .timer-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .timer-btn:active {
+            transform: translateY(0);
+        }
+        
+        .timer-btn.start {
+            background: rgba(40, 167, 69, 0.3);
+            border-color: rgba(40, 167, 69, 0.5);
+        }
+        
+        .timer-btn.start:hover {
+            background: rgba(40, 167, 69, 0.5);
+        }
+        
+        .timer-btn.stop {
+            background: rgba(255, 107, 107, 0.3);
+            border-color: rgba(255, 107, 107, 0.5);
+        }
+        
+        .timer-btn.stop:hover {
+            background: rgba(255, 107, 107, 0.5);
+        }
+        
+        .timer-btn.reset {
+            background: rgba(255, 193, 7, 0.3);
+            border-color: rgba(255, 193, 7, 0.5);
+        }
+        
+        .timer-btn.reset:hover {
+            background: rgba(255, 193, 7, 0.5);
+        }
+        
+        .timer-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Navigation */
+        .nav-categories {
+            background: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-categories .nav-link {
+            color: var(--text-dark);
+            font-weight: 600;
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            margin: 0 0.3rem;
+        }
+        
+        .nav-categories .nav-link:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .nav-categories .nav-link.active {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 151, 157, 0.4);
+        }
+        
+        /* Container */
+        .main-container {
+            padding: 3rem 0;
+        }
+        
+        /* Section Title */
+        .section-header {
+            margin: 3rem 0 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--primary-color);
+        }
+        
+        .section-header h2 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .section-header .badge {
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+        }
+        
+        /* Question Card */
+        .question-card {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .question-card:hover {
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            transform: translateY(-2px);
+        }
+        
+        .question-header {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .question-header:hover {
+            background: rgba(0, 151, 157, 0.05);
+        }
+        
+        .question-text {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            flex: 1;
+        }
+        
+        .question-number {
+            background: var(--gradient-1);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        
+        .question-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+        
+        .toggle-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(0, 151, 157, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        
+        .toggle-icon i {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .question-card.active .toggle-icon {
+            background: var(--primary-color);
+        }
+        
+        .question-card.active .toggle-icon i {
+            color: white;
+            transform: rotate(180deg);
+        }
+        
+        .answer-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        
+        .question-card.active .answer-content {
+            max-height: 10000px;
+        }
+        
+        .answer-body {
+            padding: 0 1.5rem 1.5rem;
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+        
+        .answer-body p {
+            margin-bottom: 1rem;
+        }
+        
+        .answer-body ul, .answer-body ol {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+        
+        .answer-body li {
+            margin-bottom: 0.8rem;
+            line-height: 1.8;
+        }
+        
+        .answer-body strong {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        /* Info Boxes */
+        .info-box, .tip-box, .warning-box, .success-box {
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            border-left: 5px solid;
+        }
+        
+        .info-box {
+            background: rgba(78, 205, 196, 0.1);
+            border-left-color: var(--accent-color);
+        }
+        
+        .tip-box {
+            background: rgba(255, 193, 7, 0.1);
+            border-left-color: var(--warning-color);
+        }
+        
+        .warning-box {
+            background: rgba(255, 107, 107, 0.1);
+            border-left-color: var(--secondary-color);
+        }
+        
+        .success-box {
+            background: rgba(40, 167, 69, 0.1);
+            border-left-color: var(--success-color);
+        }
+        
+        .code-block {
+            background: #2d3436;
+            color: #dfe6e9;
+            padding: 1.5rem;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .code-block code {
+            color: #dfe6e9;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--dark-bg);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 4rem;
+        }
+        
+        .footer p {
+            margin: 0.5rem 0;
+            opacity: 0.9;
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 999;
+        }
+        
+        .action-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 151, 157, 0.3);
+        }
+        
+        .action-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 151, 157, 0.5);
+        }
+        
+        .action-btn i {
+            font-size: 1.2rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .timer-display {
+                font-size: 2.5rem;
+            }
+            
+            .nav-categories .nav-link {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .question-title {
+                font-size: 1rem;
+            }
+            
+            .action-buttons {
+                bottom: 1rem;
+                right: 1rem;
+            }
+        }
+        
+        /* Print styles */
+        @media print {
+            .nav-categories, .action-buttons, .timer-container {
+                display: none;
+            }
+            
+            .question-card {
+                page-break-inside: avoid;
+            }
+            
+            .answer-content {
+                max-height: none !important;
+            }
+            
+            .question-card.active .answer-content {
+                display: block;
+            }
+        }
+
+        /* =====================================================================
+   SCROLLBAR PREMIUM ANIMÉ — GOOGLE CHROME UNIQUEMENT
+   Reprend toutes les couleurs de votre page
+   ===================================================================== */
+
+:root {
+    --c1: #00979D;
+    --c2: #4ECDC4;
+    --c3: #FF6B6B;
+    --c4: #f093fb;
+    --c5: #f5576c;
+    --c6: #4facfe;
+    --c7: #00f2fe;
+}
+
+/* Taille de la scrollbar */
+::-webkit-scrollbar {
+    width: 14px;
+}
+
+/* Fond animé en dégradé multicolore */
+::-webkit-scrollbar-track {
+    background: linear-gradient(
+        180deg,
+        var(--c1), var(--c2),
+        var(--c3), var(--c4),
+        var(--c5), var(--c6), var(--c7)
+    );
+    background-size: 400% 400%;
+    animation: trackMove 12s ease infinite;
+    border-radius: 10px;
+}
+
+/* Curseur avec effet néon animé */
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--c3), var(--c6), var(--c1));
+    background-size: 300% 300%;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    animation: thumbGlow 4s linear infinite;
+}
+
+/* Hover du curseur (plus lumineux) */
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, var(--c5), var(--c2), var(--c7));
+    background-size: 300% 300%;
+    animation: thumbGlow 2s linear infinite;
+}
+
+/* Animation track */
+@keyframes trackMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Animation glow */
+@keyframes thumbGlow {
+    0% {
+        background-position: 0% 50%;
+        box-shadow: 0 0 10px var(--c1);
+    }
+    50% {
+        background-position: 100% 50%;
+        box-shadow: 0 0 18px var(--c3);
+    }
+    100% {
+        background-position: 0% 50%;
+        box-shadow: 0 0 10px var(--c6);
+    }
+}
+
+/* ======================================================
+   BOUTON PREMIUM RETOUR HAUT — COULEURS DE VOTRE PAGE
+   ====================================================== */
+#btnTop {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    cursor: pointer;
+
+    /* Couleurs harmonisées avec votre page REMN / Arduino */
+    background: linear-gradient(135deg, #00979D, #4ECDC4, #00f2fe);
+    color: white;
+    font-size: 24px;
+    border: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Effet néon */
+    box-shadow: 0 0 12px rgba(0, 151, 157, 0.8),
+                0 0 20px rgba(78, 205, 196, 0.7);
+
+    /* Transitions */
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+    z-index: 999999;
+    animation: neonPulse 3s ease-in-out infinite;
+}
+
+/* Apparition */
+#btnTop.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Survol premium */
+#btnTop:hover {
+    transform: translateY(-6px) scale(1.14);
+    box-shadow: 0 0 18px #00f2fe,
+                0 0 30px #4ECDC4,
+                0 0 40px #00979D;
+}
+
+/* Animation néon */
+@keyframes neonPulse {
+    0% { box-shadow: 0 0 10px #00979D; }
+    50% { box-shadow: 0 0 25px #4ECDC4; }
+    100% { box-shadow: 0 0 10px #00979D; }
+}
+
+    </style>
+</head>
+<body>
+    
+    <!-- Header -->
+    <div class="header">
+        <div class="container">
+            <h1>
+                <i class="fas fa-lightbulb me-3"></i>
+                Questions jury REMN 2025
+            </h1>
+            <p>Projet Arduino : Clignotement alterné de deux LEDs</p>
+            
+            <!-- Chronomètre de soutenance -->
+            <div class="timer-container">
+                <div class="timer-label">
+                    <i class="fas fa-clock me-2"></i>
+                    Chronomètre de soutenance
+                </div>
+                <div class="timer-display" id="timerDisplay">00:00:00</div>
+                <div class="timer-controls">
+                    <button class="timer-btn start" id="startBtn" onclick="startTimer()">
+                        <i class="fas fa-play"></i> Démarrer
+                    </button>
+                    <button class="timer-btn stop" id="stopBtn" onclick="stopTimer()" disabled>
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button class="timer-btn reset" id="resetBtn" onclick="resetTimer()">
+                        <i class="fas fa-redo"></i> Réinitialiser
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="nav-categories">
+        <div class="container">
+            <ul class="nav nav-pills justify-content-center">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#comprehension">
+                        <i class="fas fa-brain me-2"></i>Compréhension
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#technique">
+                        <i class="fas fa-microchip me-2"></i>Technique
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#code">
+                        <i class="fas fa-code me-2"></i>Code
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#pedagogie">
+                        <i class="fas fa-chalkboard-teacher me-2"></i>Pédagogie
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#depannage">
+                        <i class="fas fa-tools me-2"></i>Dépannage
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="container">
+            
+            <!-- Section 1: Compréhension du projet -->
+            <section id="comprehension">
+                <div class="section-header">
+                    <h2>
+                        <i class="fas fa-brain"></i>
+                        Compréhension du projet
+                        <span class="badge bg-primary">5 questions</span>
+                    </h2>
+                </div>
+                
+                <!-- Question 1 -->
+                <div class="question-card">
+                    <div class="question-header" onclick="toggleAnswer(this)">
+                        <div class="question-text">
+                            <div class="question-number">1</div>
+                            <div class="question-title">
+                                Pouvez-vous expliquer en quelques mots ce que fait votre projet ?
+                            </div>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <p>
+                                Mon projet fait clignoter <strong>deux LEDs de manière alternée</strong> : quand la LED rouge s'allume, 
+                                la LED verte s'éteint, et inversement. <br> Ce cycle se répète continuellement toutes les 500 millisecondes 
+                                (soit une demi-seconde).
+                            </p>
+                            
+                            <div class="success-box">
+                                <strong><i class="fas fa-check-circle me-2"></i>Présentation claire pour le jury :</strong>
+                                <p>
+                                    "J'ai créé un système de <strong>signalisation lumineuse alternée</strong> avec Arduino. <br> 
+                                    Les deux LEDs ne sont jamais allumées en même temps : elles se relaient, comme un feu 
+                                    clignotant de passage piéton ou un signal d'avertissement. <br> Ce projet démontre ma compréhension 
+                                    de la programmation séquentielle et du contrôle de composants électroniques."
+                                </p>
+                            </div>
+                            
+                            <div class="info-box">
+                                <strong><i class="fas fa-lightbulb me-2"></i>Applications concrètes :</strong>
+                                <ul>
+                                    <li>Signalisation de sécurité (balises de chantier)</li>
+                                    <li>Indicateurs d'état dans un système (transmission de données)</li>
+                                    <li>Animations lumineuses décoratives</li>
+                                    <li>Base pour des projets plus complexes (feux tricolores, jeux lumineux)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Question 2 -->
+                <div class="question-card">
+                    <div class="question-header" onclick="toggleAnswer(this)">
+                        <div class="question-text">
+                            <div class="question-number">2</div>
+                            <div class="question-title">
+                                Pourquoi avez-vous choisi ce projet ? Quel est son intérêt pédagogique ?
+                            </div>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <p>
+                                J'ai choisi ce projet car il constitue une <strong>excellente introduction aux concepts fondamentaux</strong> 
+                                de l'électronique et de la programmation Arduino, tout en étant suffisamment simple pour des débutants.
+                            </p>
+                            
+                            <div class="success-box">
+                                <strong><i class="fas fa-graduation-cap me-2"></i>Intérêt pédagogique majeur :</strong>
+                                <p><strong>Pour les apprenants :</strong></p>
+                                <ul>
+                                    <li><strong>Résultat visuel immédiat</strong> : on voit tout de suite si ça fonctionne</li>
+                                    <li><strong>Concepts de base essentiels</strong> : entrées/sorties, états logiques (HIGH/LOW)</li>
+                                    <li><strong>Gestion du temps</strong> : introduction à delay() et au séquencement</li>
+                                    <li><strong>Circuit simple</strong> : facile à câbler et à comprendre</li>
+                                    <li><strong>Débogage facilité</strong> : peu de composants = moins de sources d'erreur</li>
+                                </ul>
+                                
+                                <p class="mt-3"><strong>Pour le médiateur numérique :</strong></p>
+                                <ul>
+                                    <li>Projet accessible pour <strong>tous les âges</strong> (dès 10-12 ans)</li>
+                                    <li>Temps de réalisation court (45 minutes en atelier)</li>
+                                    <li>Base solide pour évoluer vers des projets plus complexes</li>
+                                    <li>Permet d'expliquer la logique booléenne de façon concrète</li>
+                                    <li>Démontre le principe action/réaction en programmation</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="tip-box">
+                                <strong><i class="fas fa-road me-2"></i>Progression pédagogique naturelle :</strong>
+                                <p>Ce projet est la <strong>2ème étape</strong> d'un parcours d'apprentissage logique :</p>
+                                <ol>
+                                    <li><strong>Blink basique</strong> (1 LED qui clignote) → comprendre le principe</li>
+                                    <li><strong>Clignotement alterné</strong> (ce projet) → gérer 2 sorties de façon coordonnée</li>
+                                    <li><strong>Feu tricolore</strong> → séquences plus complexes avec 3 LEDs</li>
+                                    <li><strong>Ajout d'un bouton</strong> → interaction utilisateur</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Question 3 -->
+                <div class="question-card">
+                    <div class="question-header" onclick="toggleAnswer(this)">
+                        <div class="question-text">
+                            <div class="question-number">3</div>
+                            <div class="question-title">
+                                Quels sont les objectifs d'apprentissage de ce projet ?
+                            </div>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <p>
+                                Ce projet permet d'acquérir des <strong>compétences techniques ET transversales</strong> 
+                                essentielles en médiation numérique.
+                            </p>
+                            
+                            <div class="success-box">
+                                <strong><i class="fas fa-bullseye me-2"></i>Objectifs techniques :</strong>
+                                <ol>
+                                    <li><strong>Câblage électronique</strong> :
+                                        <ul>
+                                            <li>Comprendre le rôle de chaque composant (LED, résistance, fils)</li>
+                                            <li>Maîtriser l'utilisation d'une breadboard</li>
+                                            <li>Respecter les polarités (anode/cathode des LEDs)</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Programmation Arduino</strong> :
+                                        <ul>
+                                            <li>Structure d'un programme (setup / loop)</li>
+                                            <li>Déclaration et utilisation de variables</li>
+                                            <li>Configuration des broches (pinMode)</li>
+                                            <li>Contrôle des sorties (digitalWrite)</li>
+                                            <li>Gestion du temps (delay)</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Logique de programmation</strong> :
+                                        <ul>
+                                            <li>États binaires : HIGH (allumé) / LOW (éteint)</li>
+                                            <li>Séquencement d'actions</li>
+                                            <li>Coordination de plusieurs sorties</li>
+                                        </ul>
+                                    </li>
+                                </ol>
+                            </div>
+                            
+                            <div class="info-box">
+                                <strong><i class="fas fa-users me-2"></i>Compétences transversales (soft skills) :</strong>
+                                <ul>
+                                    <li><strong>Méthodologie</strong> : suivre un processus étape par étape</li>
+                                    <li><strong>Débogage</strong> : identifier et résoudre des problèmes</li>
+                                    <li><strong>Patience et persévérance</strong> : tester, corriger, recommencer</li>
+                                    <li><strong>Confiance en soi</strong> : réussir un projet concret renforce l'estime de soi</li>
+                                    <li><strong>Pensée computationnelle</strong> : décomposer un problème complexe</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Question 4 -->
+                <div class="question-card">
+                    <div class="question-header" onclick="toggleAnswer(this)">
+                        <div class="question-text">
+                            <div class="question-number">4</div>
+                            <div class="question-title">
+                                Quelle est la différence entre ce projet et un simple Blink à une LED ?
+                            </div>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <p>
+                                Bien que similaires en apparence, ces deux projets introduisent des <strong>concepts différents</strong> 
+                                et présentent des <strong>niveaux de complexité distincts</strong>.
+                            </p>
+                            
+                            <div class="info-box">
+                                <strong><i class="fas fa-balance-scale me-2"></i>Comparaison technique :</strong>
+                                
+                                <p><strong>Blink simple (1 LED) :</strong></p>
+                                <ul>
+                                    <li>Une seule sortie à gérer (broche 13 généralement)</li>
+                                    <li>Alternance ON/OFF pour la même LED</li>
+                                    <li>2 états possibles : allumée ou éteinte</li>
+                                    <li>Code plus court (~15 lignes)</li>
+                                    <li>Câblage minimal (1 LED + 1 résistance)</li>
+                                </ul>
+                                
+                                <p class="mt-3"><strong>Clignotement alterné (2 LEDs) :</strong></p>
+                                <ul>
+                                    <li>Deux sorties à gérer simultanément (broches 12 et 13)</li>
+                                    <li>États <strong>inverses</strong> : quand l'une s'allume, l'autre s'éteint</li>
+                                    <li>4 états possibles (même si on n'en utilise que 2)</li>
+                                    <li>Code plus structuré (~30 lignes avec commentaires)</li>
+                                    <li>Câblage double (2 LEDs + 2 résistances)</li>
+                                    <li>Introduction à la <strong>coordination de composants</strong></li>
+                                </ul>
+                            </div>
+                            
+                            <div class="success-box">
+                                <strong><i class="fas fa-layer-group me-2"></i>Progression conceptuelle :</strong>
+                                <p>
+                                    Le passage de 1 à 2 LEDs n'est pas qu'un simple ajout quantitatif. <br> C'est un <strong>saut qualitatif</strong> 
+                                    qui introduit :
+                                </p>
+                                <ul>
+                                    <li><strong>La coordination</strong> : gérer plusieurs composants en même temps</li>
+                                    <li><strong>Les états opposés</strong> : comprendre HIGH/LOW de façon relative</li>
+                                    <li><strong>La synchronisation</strong> : timing identique mais actions différentes</li>
+                                    <li><strong>L'anticipation</strong> : prévoir l'état de chaque composant à chaque phase</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Question 5 -->
+                <div class="question-card">
+                    <div class="question-header" onclick="toggleAnswer(this)">
+                        <div class="question-text">
+                            <div class="question-number">5</div>
+                            <div class="question-title">
+                                Comment ce projet s'inscrit-il dans une démarche de médiation numérique ?
+                            </div>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <p>
+                                Ce projet incarne parfaitement la <strong>mission du médiateur numérique</strong> : rendre 
+                                les technologies accessibles, ludiques et porteuses de sens.
+                            </p>
+                            
+                            <div class="success-box">
+                                <strong><i class="fas fa-hands-helping me-2"></i>Dimensions de la médiation numérique :</strong>
+                                
+                                <p><strong>1. Accessibilité et inclusion</strong></p>
+                                <ul>
+                                    <li>Projet accessible <strong>sans prérequis techniques</strong></li>
+                                    <li>Matériel peu coûteux (~15€ par participant)</li>
+                                    <li>Résultat visible immédiatement = <strong>gratification rapide</strong></li>
+                                    <li>Adapté à tous les publics : enfants, adultes, seniors</li>
+                                </ul>
+                                
+                                <p class="mt-3"><strong>2. Démystification de la technologie</strong></p>
+                                <ul>
+                                    <li>Montre que la programmation n'est pas "magique" mais <strong>logique</strong></li>
+                                    <li>Donne une vision concrète de ce qu'est un <strong>microcontrôleur</strong></li>
+                                    <li>Fait comprendre que les objets connectés fonctionnent sur ces principes</li>
+                                    <li>Combat le sentiment d'<strong>exclusion numérique</strong></li>
+                                </ul>
+                                
+                                <p class="mt-3"><strong>3. Développement de l'autonomie</strong></p>
+                                <ul>
+                                    <li>Les participants repartent avec un <strong>savoir-faire reproductible</strong></li>
+                                    <li>Ils peuvent modifier le code (changer le délai, ajouter une LED...)</li>
+                                    <li>Ils ont acquis une <strong>méthode</strong> transférable</li>
+                                    <li>Ils peuvent partager leurs connaissances (effet multiplicateur)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </section>
+            
+            <!-- Section 2: Aspects techniques -->
+            <section id="technique">
+                <div class="section-header">
+                    <h2>
+                        <i class="fas fa-microchip"></i>
+                        Aspects techniques
+                        <span class="badge bg-success">5 questions</span>
+                    </h2>
+                </div>
+                
+                <!-- Question 6 -->
+                <div class="question-card">
+                    <div class="question-header" onclick="toggleAnswer(this)">
+                        <div class="question-text">
+                            <div class="question-number">6</div>
+                            <div class="question-title">
+                                Quels composants matériels avez-vous utilisés et pourquoi ?
+                            </div>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <p>
+                                J'ai sélectionné des composants <strong>simples, fiables et pédagogiques</strong> pour ce projet.
+                            </p>
+                            
+                            <div class="success-box">
+                                <strong><i class="fas fa-list-check me-2"></i>Liste complète du matériel :</strong>
+                                
+                                <p><strong>1. Arduino UNO R3</strong> (microcontrôleur principal)</p>
+                                <ul>
+                                    <li><strong>Rôle :</strong> cerveau du projet, exécute le programme</li>
+                                    <li><strong>Pourquoi l'UNO :</strong> modèle le plus courant, idéal pour débuter</li>
+                                    <li><strong>Prix :</strong> ~20€ (officiel) ou ~5€ (clone compatible)</li>
+                                </ul>
+                                
+                                <p class="mt-3"><strong>2. Deux LEDs (1 rouge + 1 verte)</strong></p>
+                                <ul>
+                                    <li><strong>Rôle :</strong> indicateurs visuels, sortie du système</li>
+                                    <li><strong>Pourquoi ces couleurs :</strong> contraste visuel fort</li>
+                                    <li><strong>Spécifications :</strong> LEDs 5mm, tension ~2V, courant ~20mA</li>
+                                </ul>
+                                
+                                <p class="mt-3"><strong>3. Deux résistances de 220Ω</strong></p>
+                                <ul>
+                                    <li><strong>Rôle :</strong> limiter le courant pour protéger les LEDs</li>
+                                    <li><strong>Pourquoi 220Ω :</strong> valeur standard qui donne une bonne luminosité</li>
+                                </ul>
+                                
+                                <p class="mt-3"><strong>4. Breadboard (plaque d'essai)</strong></p>
+                                <ul>
+                                    <li><strong>Rôle :</strong> support de montage sans soudure</li>
+                                    <li><strong>Avantage :</strong> modification facile, réutilisable</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="info-box">
+                                <strong><i class="fas fa-euro-sign me-2"></i>Coût total :</strong>
+                                <p><strong>~12-15€ par participant</strong> (si achat en gros)</p>
+                                <p>Très <strong>accessible</strong> pour un atelier de médiation numérique !</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Question 7 -->
+                <div class="question-card">
+                    <div class="question-header" onclick="toggleAnswer(this)">
+                        <div class="question-text">
+                            <div class="question-number">7</div>
+                            <div class="question-title">
+                                Expliquez le câblage du circuit. Comment les composants sont-ils connectés ?
+                            </div>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <p>
+                                Le câblage est <strong>simple et symétrique</strong> : chaque LED suit le même schéma de connexion.
+                            </p>
+                            
+                            <div class="success-box">
+                                <strong><i class="fas fa-plug me-2"></i>Schéma de connexion détaillé :</strong>
+                                
+                                <p><strong>LED ROUGE (broche 12) :</strong></p>
+                                <ol>
+                                    <li>Broche numérique 12 → résistance 220Ω</li>
+                                    <li>Résistance → <strong>anode</strong> LED rouge (patte longue)</li>
+                                    <li><strong>Cathode</strong> LED rouge (patte courte) → GND</li>
+                                </ol>
+                                
+                                <p class="mt-3"><strong>LED VERTE (broche 13) :</strong></p>
+                                <ol>
+                                    <li>Broche numérique 13 → résistance 220Ω</li>
+                                    <li>Résistance → <strong>anode</strong> LED verte (patte longue)</li>
+                                    <li><strong>Cathode</strong> LED verte (patte courte) → GND</li>
+                                </ol>
+                            </div>
+                            
+                            <div class="warning-box">
+                                <strong><i class="fas fa-exclamation-triangle me-2"></i>Points d'attention :</strong>
+                                <ul>
+                                    <li><strong>Polarité des LEDs :</strong> patte longue = anode (+)</li>
+                                    <li><strong>Résistance obligatoire :</strong> sans elle, la LED grille</li>
+                                    <li><strong>Masse commune :</strong> les deux LEDs partagent le même GND</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Question 8 -->
+                <div class="question-card">
+                    <div class="question-header" onclick="toggleAnswer(this)">
+                        <div class="question-text">
+                            <div class="question-number">8</div>
+                            <div class="question-title">
+                                Pourquoi utilise-t-on des résistances avec les LEDs ? Comment calculer leur valeur ?
+                            </div>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <p>
+                                La résistance est un composant <strong>de protection essentiel</strong> pour éviter de détruire la LED.
+                            </p>
+                            
+                            <div class="warning-box">
+                                <strong><i class="fas fa-shield-alt me-2"></i>Pourquoi une résistance est obligatoire :</strong>
+                                <ul>
+                                    <li>L'Arduino fournit <strong>5V</strong> sur ses broches</li>
+                                    <li>Une LED standard a besoin de seulement <strong>~2V</strong></li>
+                                    <li>Sans limitation, la LED reçoit <strong>trop de courant</strong></li>
+                                    <li>Résultat : la LED <strong>grille</strong> en quelques secondes</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="success-box">
+                                <strong><i class="fas fa-calculator me-2"></i>Calcul de la valeur :</strong>
+                                
+                                <div class="code-block">
+                                    <pre>
+Loi d'Ohm : R = U / I
+
+Données :
+- U_totale = 5V (Arduino)
+- U_LED = 2V (chute de tension LED)
+- I = 20mA = 0,02A (courant nominal)
+
+Calcul :
+U_resistance = 5V - 2V = 3V
+R = 3V / 0,02A = 150Ω
+
+Valeur standard : <strong>220Ω</strong> ou 330Ω
+                                </pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Question 9 -->
+                <div class="question-card">
+                    <div class="question-header" onclick="toggleAnswer(this)">
+                        <div class="question-text">
+                            <div class="question-number">9</div>
+                            <div class="question-title">
+                                Pourquoi avez-vous utilisé les broches 12 et 13 spécifiquement ?
+                            </div>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <p>
+                                Le choix des broches 12 et 13 est à la fois <strong>pratique et pédagogique</strong>.
+                            </p>
+                            
+                            <div class="success-box">
+                                <strong><i class="fas fa-check-circle me-2"></i>Raisons techniques :</strong>
+                                <ul>
+                                    <li>Broches numériques standards (0-13)</li>
+                                    <li><strong>Proximité physique</strong> sur l'Arduino (côte à côte)</li>
+                                    <li>Broche 13 a une <strong>LED embarquée</strong> → effet visuel bonus</li>
+                                    <li>Peuvent fournir jusqu'à 40mA (suffisant)</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="info-box">
+                                <strong><i class="fas fa-question-circle me-2"></i>Pourrait-on utiliser d'autres broches ?</strong>
+                                <p><strong>OUI !</strong> N'importe quelle broche digitale entre 2 et 13 fonctionne.</p>
+                                <p><strong>À éviter :</strong> Broches 0 et 1 (utilisées pour USB)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Question 10 -->
+                <div class="question-card">
+                    <div class="question-header" onclick="toggleAnswer(this)">
+                        <div class="question-text">
+                            <div class="question-number">10</div>
+                            <div class="question-title">
+                                Comment l'Arduino est-il alimenté ? Pourrait-on utiliser une autre source d'alimentation ?
+                            </div>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <div class="success-box">
+                                <strong><i class="fas fa-plug me-2"></i>Alimentation actuelle (USB) :</strong>
+                                <ul>
+                                    <li>Câble USB branché sur ordinateur</li>
+                                    <li>Fournit 5V régulés</li>
+                                    <li>✅ Simple et sécurisé</li>
+                                    <li>❌ Manque d'autonomie</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="info-box">
+                                <strong><i class="fas fa-battery-full me-2"></i>Autres options :</strong>
+                                <ul>
+                                    <li><strong>Pile 9V</strong> (via prise jack) → autonomie ~10h</li>
+                                    <li><strong>Pack 6 piles AA</strong> → autonomie ~30-40h</li>
+                                    <li><strong>Power bank USB</strong> → plusieurs jours</li>
+                                    <li><strong>Adaptateur secteur 9V</strong> → illimité</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </section>
+            
+            <!-- Section 3: Code et programmation -->
+            <section id="code">
+                <div class="section-header">
+                    <h2>
+                        <i class="fas fa-code"></i>
+                        Code et programmation
+                        <span class="badge bg-warning">6 questions</span>
+                    </h2>
+                </div>
+                
+                <!-- Question 11 -->
+                <div class="question-card">
+                    <div class="question-header" onclick="toggleAnswer(this)">
+                        <div class="question-text">
+                            <div class="question-number">11</div>
+                            <div class="question-title">
+                                Expliquez la structure générale de votre code Arduino (setup et loop).
+                            </div>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <p>
+                                La structure d'un programme Arduino repose sur <strong>deux fonctions obligatoires</strong>.
+                            </p>
+                            
+                            <div class="success-box">
+                                <strong><i class="fas fa-sitemap me-2"></i>Architecture du programme :</strong>
+                                
+                                <div class="code-block">
+                                    <pre>
+// PARTIE 1 : DÉCLARATIONS GLOBALES
+const int LED_ROUGE = 12;
+const int LED_VERTE = 13;
+const int DELAI = 500;
+
+// PARTIE 2 : setup() - Exécuté UNE FOIS au démarrage
+void setup() {
+  pinMode(LED_ROUGE, OUTPUT);
+  pinMode(LED_VERTE, OUTPUT);
+  Serial.begin(9600);
+}
+
+// PARTIE 3 : loop() - Exécuté EN BOUCLE INFINIE
+void loop() {
+  // Logique principale du programme
+}
+                                </pre>
+                                </div>
+                            </div>
+                            
+                            <div class="info-box">
+                                <strong><i class="fas fa-cog me-2"></i>Fonction setup() :</strong>
+                                <ul>
+                                    <li>Exécutée <strong>une seule fois</strong> au démarrage</li>
+                                    <li>Configure les broches (pinMode)</li>
+                                    <li>Initialise la communication série</li>
+                                    <li>Définit les états initiaux</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="info-box">
+                                <strong><i class="fas fa-sync-alt me-2"></i>Fonction loop() :</strong>
+                                <ul>
+                                    <li>Exécutée <strong>en boucle infinie</strong></li>
+                                    <li>Contient la logique principale</li>
+                                    <li>Se répète jusqu'à l'extinction</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Question 12 -->
+                <div class="question-card">
+                    <div class="question-header" onclick="toggleAnswer(this)">
+                        <div class="question-text">
+                            <div class="question-number">12</div>
+                            <div class="question-title">
+                                Expliquez le rôle de chaque ligne de code importante.
+                            </div>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <div class="success-box">
+                                <strong><i class="fas fa-code me-2"></i>Déclarations :</strong>
+                                
+                                <div class="code-block">
+const int LED_ROUGE = 12;
+                                </div>
+                                <ul>
+                                    <li><code>const</code> : déclare une constante</li>
+                                    <li><code>int</code> : type entier</li>
+                                    <li><code>LED_ROUGE</code> : nom de la variable</li>
+                                    <li><code>= 12</code> : broche 12 associée</li>
+                                </ul>
+                                
+                                <div class="code-block mt-3">
+pinMode(LED_ROUGE, OUTPUT);
+                                </div>
+                                <ul>
+                                    <li>Configure la broche 12 en mode sortie</li>
+                                    <li>L'Arduino pourra envoyer de l'électricité</li>
+                                </ul>
+                                
+                                <div class="code-block mt-3">
+digitalWrite(LED_ROUGE, HIGH);
+                                </div>
+                                <ul>
+                                    <li>Envoie 5V sur la broche 12</li>
+                                    <li>HIGH = allumé, LOW = éteint</li>
+                                </ul>
+                                
+                                <div class="code-block mt-3">
+delay(DELAI);
+                                </div>
+                                <ul>
+                                    <li>Met le programme en pause 500ms</li>
+                                    <li>Crée l'effet de clignotement</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Question 13 -->
+                <div class="question-card">
+                    <div class="question-header" onclick="toggleAnswer(this)">
+                        <div class="question-text">
+                            <div class="question-number">13</div>
+                            <div class="question-title">
+                                Qu'est-ce que la fonction delay() ? Quels sont ses avantages et inconvénients ?
+                            </div>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <div class="success-box">
+                                <strong><i class="fas fa-clock me-2"></i>Fonctionnement :</strong>
+                                <p><code>delay()</code> met le programme en <strong>pause totale</strong></p>
+                                <div class="code-block">
+delay(500);  // Pause de 0,5 seconde
+                                </div>
+                            </div>
+                            
+                            <div class="info-box">
+                                <strong><i class="fas fa-thumbs-up me-2"></i>Avantages :</strong>
+                                <ul>
+                                    <li>✅ Extrêmement simple</li>
+                                    <li>✅ Parfait pour débuter</li>
+                                    <li>✅ Code court et lisible</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="warning-box">
+                                <strong><i class="fas fa-exclamation-triangle me-2"></i>Inconvénients :</strong>
+                                <ul>
+                                    <li>❌ Blocage total du programme</li>
+                                    <li>❌ Ne peut rien faire d'autre pendant le delay</li>
+                                    <li>❌ Impossible de détecter un bouton pendant la pause</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="tip-box">
+                                <strong><i class="fas fa-lightbulb me-2"></i>Alternative avancée :</strong>
+                                <p>Pour des projets plus complexes, on utilise <code>millis()</code> qui permet le multitâche.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Question 14 -->
+                <div class="question-card">
+                    <div class="question-header" onclick="toggleAnswer(this)">
+                        <div class="question-text">
+                            <div class="question-number">14</div>
+                            <div class="question-title">
+                                Que signifient HIGH et LOW ? Pourquoi ces valeurs sont-elles inversées pour les deux LEDs ?
+                            </div>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <div class="success-box">
+                                <strong><i class="fas fa-bolt me-2"></i>Définition :</strong>
+                                <ul>
+                                    <li><strong>HIGH</strong> = 5V = LED allumée ✅</li>
+                                    <li><strong>LOW</strong> = 0V = LED éteinte ❌</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="info-box">
+                                <strong><i class="fas fa-exchange-alt me-2"></i>Pourquoi inversées ?</strong>
+                                
+                                <div class="code-block">
+                                    <pre>
+// PHASE 1
+digitalWrite(LED_ROUGE, HIGH);  // Rouge ON
+digitalWrite(LED_VERTE, LOW);   // Verte OFF
+
+// PHASE 2
+digitalWrite(LED_ROUGE, LOW);   // Rouge OFF
+digitalWrite(LED_VERTE, HIGH);  // Verte ON
+                                    
+                                </div>
+                                
+                                <p>C'est le principe du <strong>clignotement alterné</strong> : quand l'une est allumée, l'autre est éteinte !</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Question 15 -->
+                <div class="question-card">
+                    <div class="question-header" onclick="toggleAnswer(this)">
+                        <div class="question-text">
+                            <div class="question-number">15</div>
+                            <div class="question-title">
+                                Comment pourrait-on modifier le code pour changer la vitesse de clignotement ?
+                            </div>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <div class="success-box">
+                                <strong><i class="fas fa-tachometer-alt me-2"></i>Méthode simple :</strong>
+                                
+                                <p>Modifier la constante DELAI :</p>
+                                <div class="code-block">
+                                    <pre>
+const int DELAI = 200;  // Plus rapide
+const int DELAI = 1000; // Plus lent
+                                    </pre>
+                                </div>
+                            </div>
+                            
+                            <div class="info-box">
+                                <strong><i class="fas fa-calculator me-2"></i>Exemples :</strong>
+                                <ul>
+                                    <li><strong>100ms</strong> : très rapide</li>
+                                    <li><strong>500ms</strong> : vitesse actuelle</li>
+                                    <li><strong>1000ms</strong> : lent</li>
+                                    <li><strong>2000ms</strong> : très lent</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Question 16 -->
+                <div class="question-card">
+                    <div class="question-header" onclick="toggleAnswer(this)">
+                        <div class="question-text">
+                            <div class="question-number">16</div>
+                            <div class="question-title">
+                                Quel est le rôle du Serial.begin() et des Serial.println() dans votre code ?
+                            </div>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <div class="success-box">
+                                <strong><i class="fas fa-terminal me-2"></i>Communication série :</strong>
+                                
+                                <div class="code-block">
+Serial.begin(9600);
+                                </div>
+                                <p>Établit une connexion entre l'Arduino et l'ordinateur via USB</p>
+                                
+                                <div class="code-block mt-3">
+Serial.println("🔴 LED Rouge ON");
+                                </div>
+                                <p>Envoie un message au moniteur série de l'IDE Arduino</p>
+                            </div>
+                            
+                            <div class="info-box">
+                                <strong><i class="fas fa-bug me-2"></i>Utilité pour le débogage :</strong>
+                                <ul>
+                                    <li>Vérifier que le programme démarre</li>
+                                    <li>Suivre l'état des LEDs en temps réel</li>
+                                    <li>Diagnostiquer les problèmes</li>
+                                    <li>Comprendre le déroulement du programme</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </section>
+            
+            <!-- Section 4: Pédagogie -->
+            <section id="pedagogie">
+                <div class="section-header">
+                    <h2>
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        Approche pédagogique
+                        <span class="badge bg-info">3 questions</span>
+                    </h2>
+                </div>
+                
+                <!-- Question 17 -->
+                <div class="question-card">
+                    <div class="question-header" onclick="toggleAnswer(this)">
+                        <div class="question-text">
+                            <div class="question-number">17</div>
+                            <div class="question-title">
+                                Comment animeriez-vous un atelier autour de ce projet pour un public débutant ?
+                            </div>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <div class="success-box">
+                                <strong><i class="fas fa-clock me-2"></i>Déroulement type (1h30-2h) :</strong>
+                                
+                                <p><strong>1. Accueil (10-15 min)</strong></p>
+                                <ul>
+                                    <li>Tour de table et présentation</li>
+                                    <li>Démonstration du résultat final</li>
+                                    <li>Créer l'envie et l'engagement</li>
+                                </ul>
+                                
+                                <p class="mt-3"><strong>2. Découverte du matériel (15 min)</strong></p>
+                                <ul>
+                                    <li>Présentation des composants un par un</li>
+                                    <li>Manipulation libre (lever les appréhensions)</li>
+                                    <li>Règles de sécurité (rassurantes)</li>
+                                </ul>
+                                
+                                <p class="mt-3"><strong>3. Câblage guidé (30-40 min)</strong></p>
+                                <ul>
+                                    <li>Distribution du schéma papier</li>
+                                    <li>Câblage progressif (micro-étapes)</li>
+                                    <li>Validation collective avant de continuer</li>
+                                </ul>
+                                
+                                <p class="mt-3"><strong>4. Programmation (30 min)</strong></p>
+                                <ul>
+                                    <li>Découverte de l'IDE Arduino</li>
+                                    <li>Explication du code ligne par ligne</li>
+                                    <li>Téléversement → "Ça marche !" 🎉</li>
+                                    <li>Découverte du moniteur série</li>
+                                </ul>
+                                
+                                <p class="mt-3"><strong>5. Personnalisation (15 min)</strong></p>
+                                <ul>
+                                    <li>Défis créatifs (changer la vitesse, ajouter une LED...)</li>
+                                    <li>Accompagnement individualisé</li>
+                                </ul>
+                                
+                                <p class="mt-3"><strong>6. Débrief (10 min)</strong></p>
+                                <ul>
+                                    <li>Retour d'expérience</li>
+                                    <li>Perspectives et ressources</li>
+                                    <li>Photo de groupe</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Question 18 -->
+                <div class="question-card">
+                    <div class="question-header" onclick="toggleAnswer(this)">
+                        <div class="question-text">
+                            <div class="question-number">18</div>
+                            <div class="question-title">
+                                Quelles évolutions possibles pour ce projet ? Comment le complexifier progressivement ?
+                            </div>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <div class="success-box">
+                                <strong><i class="fas fa-layer-group me-2"></i>Progression pédagogique :</strong>
+                                
+                                <p><strong>NIVEAU 1 : Variations simples</strong></p>
+                                <ul>
+                                    <li>Ajouter une 3ème LED (séquence à 3 états)</li>
+                                    <li>Créer des motifs rythmés</li>
+                                    <li>Mode "respiration" avec PWM</li>
+                                </ul>
+                                
+                                <p class="mt-3"><strong>NIVEAU 2 : Interactivité</strong></p>
+                                <ul>
+                                    <li>Bouton marche/arrêt</li>
+                                    <li>Potentiomètre de vitesse</li>
+                                    <li>Sélecteur de mode</li>
+                                </ul>
+                                
+                                <p class="mt-3"><strong>NIVEAU 3 : Systèmes intelligents</strong></p>
+                                <ul>
+                                    <li>Feu tricolore complet</li>
+                                    <li>Détecteur de présence</li>
+                                    <li>Alarme lumineuse</li>
+                                </ul>
+                                
+                                <p class="mt-3"><strong>NIVEAU 4 : Projets avancés</strong></p>
+                                <ul>
+                                    <li>Ruban LED RGB</li>
+                                    <li>Communication série interactive</li>
+                                    <li>Afficheur LCD + LEDs</li>
+                                    <li>Jeu de réflexes</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Question 19 -->
+                <div class="question-card">
+                    <div class="question-header" onclick="toggleAnswer(this)">
+                        <div class="question-text">
+                            <div class="question-number">19</div>
+                            <div class="question-title">
+                                Quelles difficultés les participants pourraient-ils rencontrer ? Comment les anticiper ?
+                            </div>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <div class="warning-box">
+                                <strong><i class="fas fa-exclamation-triangle me-2"></i>Difficultés matérielles :</strong>
+                                <ul>
+                                    <li><strong>Polarité des LEDs</strong> → expliquer AVANT le câblage</li>
+                                    <li><strong>Mauvais contact</strong> → vérifier que tout est bien enfoncé</li>
+                                    <li><strong>Oubli de résistance</strong> → avoir des LEDs de rechange</li>
+                                    <li><strong>Câble USB défectueux</strong> → toujours avoir 2-3 câbles de secours</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="warning-box">
+                                <strong><i class="fas fa-code me-2"></i>Difficultés logicielles :</strong>
+                                <ul>
+                                    <li><strong>Erreur de compilation</strong> → fournir le code pré-écrit</li>
+                                    <li><strong>Mauvais port COM</strong> → vérifier la sélection du port</li>
+                                    <li><strong>Drivers manquants</strong> → préparer les PC AVANT l'atelier</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="tip-box">
+                                <strong><i class="fas fa-toolbox me-2"></i>Kit de secours du formateur :</strong>
+                                <ul>
+                                    <li>20 LEDs de rechange</li>
+                                    <li>50 résistances 220Ω</li>
+                                    <li>5 câbles USB</li>
+                                    <li>2 Arduino UNO de secours</li>
+                                    <li>2 breadboards neuves</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </section>
+            
+            <!-- Section 5: Dépannage -->
+            <section id="depannage">
+                <div class="section-header">
+                    <h2>
+                        <i class="fas fa-tools"></i>
+                        Dépannage et maintenance
+                        <span class="badge bg-danger">3 questions</span>
+                    </h2>
+                </div>
+                
+                <!-- Question 20 -->
+                <div class="question-card">
+                    <div class="question-header" onclick="toggleAnswer(this)">
+                        <div class="question-text">
+                            <div class="question-number">20</div>
+                            <div class="question-title">
+                                Que faire si une LED ne s'allume pas du tout ?
+                            </div>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <div class="success-box">
+                                <strong><i class="fas fa-search me-2"></i>Checklist de diagnostic :</strong>
+                                
+                                <ol>
+                                    <li><strong>Vérifier l'alimentation</strong> : Arduino allumé ? (voyant ON)</li>
+                                    <li><strong>Vérifier le code</strong> : téléversé sans erreur ? Moniteur série actif ?</li>
+                                    <li><strong>Vérifier la polarité</strong> : patte longue = anode (+)</li>
+                                    <li><strong>Vérifier les connexions</strong> : tout bien enfoncé ?</li>
+                                    <li><strong>Vérifier le câblage</strong> : bonne broche ? GND connecté ?</li>
+                                    <li><strong>Tester la LED</strong> : échanger avec l'autre LED</li>
+                                    <li><strong>LED embarquée</strong> : la broche 13 clignote ?</li>
+                                </ol>
+                            </div>
+                            
+                            <div class="tip-box">
+                                <strong><i class="fas fa-lightbulb me-2"></i>Approche pédagogique :</strong>
+                                <p>Je ne donne pas la réponse immédiatement. <br> Je guide : "À ton avis, qu'est-ce qui pourrait causer ça ?"</p>
+                                <p>On teste les hypothèses ensemble → développe l'autonomie</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Question 21 -->
+                <div class="question-card">
+                    <div class="question-header" onclick="toggleAnswer(this)">
+                        <div class="question-text">
+                            <div class="question-number">21</div>
+                            <div class="question-title">
+                                Comment savoir si un composant (LED, résistance, Arduino) est défectueux ?
+                            </div>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <div class="success-box">
+                                <strong><i class="fas fa-lightbulb me-2"></i>Test d'une LED :</strong>
+                                <ul>
+                                    <li><strong>Avec pile 9V</strong> : toucher les pattes avec résistance</li>
+                                    <li><strong>Par substitution</strong> : remplacer par une LED connue fonctionnelle</li>
+                                    <li><strong>Inspection visuelle</strong> : point noir visible = LED grillée</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="info-box">
+                                <strong><i class="fas fa-bolt me-2"></i>Test d'une résistance :</strong>
+                                <ul>
+                                    <li>Vérifier le code couleur (220Ω = Rouge-Rouge-Marron)</li>
+                                    <li>Multimètre en mode Ohm (rare qu'elle soit HS)</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="warning-box">
+                                <strong><i class="fas fa-microchip me-2"></i>Test de l'Arduino :</strong>
+                                <ul>
+                                    <li>Voyant ON allumé ?</li>
+                                    <li>Téléversement réussit ?</li>
+                                    <li>LED embarquée (pin 13) clignote avec Blink ?</li>
+                                    <li>Si tout échoue → Arduino probablement HS</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Question 22 -->
+                <div class="question-card">
+                    <div class="question-header" onclick="toggleAnswer(this)">
+                        <div class="question-text">
+                            <div class="question-number">22</div>
+                            <div class="question-title">
+                                Que feriez-vous si le projet ne fonctionne pas du tout pendant une démonstration au participants ?
+                            </div>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <div class="success-box">
+                                <strong><i class="fas fa-shield-alt me-2"></i>Stratégie de préparation :</strong>
+                                <ul>
+                                    <li><strong>Montage principal</strong> + 2 montages de secours</li>
+                                    <li><strong>Vidéo</strong> du projet en fonctionnement (30s)</li>
+                                    <li><strong>Photos</strong> du montage</li>
+                                    <li><strong>Schéma</strong> clair et annoté</li>
+                                    <li><strong>Tests</strong> : J-1, le matin, 10 min avant</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="warning-box">
+                                <strong><i class="fas fa-exclamation-circle me-2"></i>Plan d'action en cas de panne :</strong>
+                                
+                                <p><strong>1. Garder son calme</strong> (5 secondes)</p>
+                                <p><strong>2. Diagnostic rapide</strong> (30 secondes max)</p>
+                                <p><strong>3. Décision :</strong></p>
+                                <ul>
+                                    <li>Problème simple ? → Corriger en expliquant</li>
+                                    <li>Problème complexe ? → Montage de secours OU vidéo</li>
+                                </ul>
+                                <p><strong>4. Transformer en opportunité :</strong></p>
+                                <p>"Cette situation illustre parfaitement ce qui peut arriver en atelier. C'est exactement pour ça que j'enseigne le débogage méthodique."</p>
+                            </div>
+                            
+                            <div class="success-box">
+                                <strong><i class="fas fa-star me-2"></i>Ce que le jury évalue :</strong>
+                                <ul>
+                                    <li>✅ Gestion du stress</li>
+                                    <li>✅ Adaptabilité (plan B)</li>
+                                    <li>✅ Professionnalisme</li>
+                                    <li>✅ Compétence technique (diagnostic)</li>
+                                    <li>✅ Communication claire</li>
+                                </ul>
+                                <p class="mt-2"><strong>Une panne bien gérée peut être un ATOUT !</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </section>
+            
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <div class="container">
+            <p class="mb-2">
+                <i class="fas fa-graduation-cap me-2"></i>
+                <strong>Préparation jury REMN 2025 - Projet Arduino clignotement 2 LEDs</strong>
+            </p>
+            <p class="mb-0">
+                <i class="fas fa-university me-2"></i>
+                MODE 83 - Centre de formation du numérique et des innovations - Draguignan
+            </p>
+            <p class="mt-2">
+                <i class="fas fa-heart me-2"></i>
+                Document créé pour maximiser vos chances de réussite
+            </p>
+        </div>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="action-btn" onclick="window.print()" title="Imprimer">
+            <i class="fas fa-print"></i>
+        </button>
+        <button class="action-btn" onclick="expandAll()" title="Tout développer">
+            <i class="fas fa-expand"></i>
+        </button>
+        <button class="action-btn" onclick="collapseAll()" title="Tout réduire">
+            <i class="fas fa-compress"></i>
+        </button>
+        <!-- <button class="action-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Haut de page">
+            <i class="fas fa-arrow-up"></i>
+        </button> -->
+        <button id="btnTop" title="Retour haut de page" aria-label="Bouton pour remonter en haut de la page en douceur">
+          <i class="fas fa-arrow-up"></i>
+        </button>
+
+    </div>
+
+    
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Toggle answer
+        function toggleAnswer(element) {
+            const card = element.closest('.question-card');
+            card.classList.toggle('active');
+        }
+        
+        // Expand all
+        function expandAll() {
+            document.querySelectorAll('.question-card').forEach(card => {
+                card.classList.add('active');
+            });
+        }
+        
+        // Collapse all
+        function collapseAll() {
+            document.querySelectorAll('.question-card').forEach(card => {
+                card.classList.remove('active');
+            });
+        }
+        
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 100;
+                    const targetPosition = target.offsetTop - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update active nav link
+                    document.querySelectorAll('.nav-categories .nav-link').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+        
+        // Update active nav on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPos = window.scrollY + 150;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    document.querySelectorAll('.nav-categories .nav-link').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+        
+        // Progress tracking
+        let answeredQuestions = 0;
+        const totalQuestions = document.querySelectorAll('.question-card').length;
+        
+        document.querySelectorAll('.question-card').forEach(card => {
+            card.addEventListener('click', function() {
+                if (!this.classList.contains('viewed')) {
+                    this.classList.add('viewed');
+                    answeredQuestions++;
+                    updateProgress();
+                }
+            });
+        });
+        
+        function updateProgress() {
+            const percentage = (answeredQuestions / totalQuestions) * 100;
+            console.log(`Progression : ${answeredQuestions}/${totalQuestions} (${percentage.toFixed(0)}%)`);
+        }
+
+        // ========================================
+        // CHRONOMÈTRE JURY
+        // ========================================
+        let timerInterval = null;
+        let startTime = 0;
+        let elapsedTime = 0;
+        let isRunning = false;
+        
+        function startTimer() {
+            if (!isRunning) {
+                isRunning = true;
+                startTime = Date.now() - elapsedTime;
+                timerInterval = setInterval(updateTimer, 100);
+                
+                document.getElementById('startBtn').disabled = true;
+                document.getElementById('stopBtn').disabled = false;
+            }
+        }
+        
+        function stopTimer() {
+            if (isRunning) {
+                isRunning = false;
+                clearInterval(timerInterval);
+                
+                document.getElementById('startBtn').disabled = false;
+                document.getElementById('stopBtn').disabled = true;
+            }
+        }
+        
+        function resetTimer() {
+            stopTimer();
+            elapsedTime = 0;
+            updateDisplay(0);
+            
+            document.getElementById('startBtn').disabled = false;
+            document.getElementById('stopBtn').disabled = true;
+        }
+        
+        function updateTimer() {
+            elapsedTime = Date.now() - startTime;
+            updateDisplay(elapsedTime);
+        }
+        
+        function updateDisplay(time) {
+            const totalSeconds = Math.floor(time / 1000);
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+            
+            const display = 
+                String(hours).padStart(2, '0') + ':' +
+                String(minutes).padStart(2, '0') + ':' +
+                String(seconds).padStart(2, '0');
+            
+            document.getElementById('timerDisplay').textContent = display;
+        }
+
+        /* ======================================================
+   BOUTON RETOUR HAUT — EFFET ASCENSEUR
+   ====================================================== */
+const btnTop = document.getElementById("btnTop");
+
+// Apparition du bouton après 450px de scroll
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 450) {
+        btnTop.classList.add("show");
+    } else {
+        btnTop.classList.remove("show");
+    }
+});
+
+// Scroll ultra doux
+btnTop.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+    </script>
+</body>
+</html>
